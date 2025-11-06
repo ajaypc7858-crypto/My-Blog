@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogHub Pro - Your Personal Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+<body class="theme-pastel">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="toggleMenu()">
+                        <span class="menu-icon">☰</span>
+                    </button>
+                    <h1 class="logo">BlogHub Pro</h1>
+                </div>
+                
+                <div class="header-right">
+                    <button class="btn-add" onclick="showPasswordModal()">
+                        <span>➕</span> <span class="btn-text">Add Post</span>
+                    </button>
+                    <button class="btn-theme" onclick="showThemeModal()">🎨</button>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search blogs..." onkeyup="searchBlogs()">
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <div class="categories-section">
+        <div class="container">
+            <div class="categories-scroll">
+                <button class="category-btn active" onclick="filterCategory('all')">
+                    <span>✨</span> All
+                </button>
+                <button class="category-btn" onclick="filterCategory('business')">
+                    <span>💼</span> Business
+                </button>
+                <button class="category-btn" onclick="filterCategory('education')">
+                    <span>🎓</span> Education
+                </button>
+                <button class="category-btn" onclick="filterCategory('entertainment')">
+                    <span>🎬</span> Entertainment
+                </button>
+                <button class="category-btn" onclick="filterCategory('gyan')">
+                    <span>📚</span> Gyan
+                </button>
+                <button class="category-btn" onclick="filterCategory('health')">
+                    <span>❤️</span> Health
+                </button>
+                <button class="category-btn" onclick="filterCategory('lifestyle')">
+                    <span>✨</span> Lifestyle
+                </button>
+                <button class="category-btn" onclick="filterCategory('politics')">
+                    <span>⚖️</span> Politics
+                </button>
+                <button class="category-btn" onclick="filterCategory('sports')">
+                    <span>⚽</span> Sports
+                </button>
+                <button class="category-btn" onclick="filterCategory('technology')">
+                    <span>💻</span> Technology
+                </button>
+                <button class="category-btn" onclick="filterCategory('trending')">
+                    <span>🔥</span> Trending
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Posts -->
+    <main class="main-content">
+        <div class="container">
+            <div class="posts-grid" id="postsGrid"></div>
+            
+            <div class="empty-state show" id="emptyState">
+                <div class="empty-icon">📝</div>
+                <h3>No Posts Yet</h3>
+                <p>Start by adding your first blog post!</p>
+                <button class="btn-primary" onclick="showPasswordModal()">Add Your First Post</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 BlogHub Pro. Made with ❤️ for bloggers</p>
+        </div>
+    </footer>
+
+    <!-- Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <h2>Admin Access</h2>
+            <p>Enter password to add new post</p>
+            <input type="password" id="passwordInput" placeholder="Enter password" onkeypress="if(event.key==='Enter') checkPassword()">
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="checkPassword()">Submit</button>
+                <button class="btn-secondary" onclick="closePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Modal -->
+    <div class="modal" id="themeModal">
+        <div class="modal-content">
+            <h2>Choose Theme</h2>
+            <div class="theme-grid">
+                <button class="theme-option theme-pastel" onclick="changeTheme('pastel')">
+                    <span>Soft Pastel</span>
+                    <div class="theme-preview"></div>
+                </button>
+                <button class="theme-option theme-mint" onclick="changeTheme('mint')">
+                    <span>Mint Fresh</span>
+                    <div class="theme-preview"></div>
+                </button>
+                <button class="theme-option theme-peach" onclick="changeTheme('peach')">
+                    <span>Peach Dream</span>
+                    <div class="theme-preview"></div>
+                </button>
+                <button class="theme-option theme-lavender" onclick="changeTheme('lavender')">
+                    <span>Lavender Sky</span>
+                    <div class="theme-preview"></div>
+                </button>
+                <button class="theme-option theme-cream" onclick="changeTheme('cream')">
+                    <span>Cream Soft</span>
+                    <div class="theme-preview"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Post Modal -->
+    <div class="modal modal-large" id="addPostModal">
+        <div class="modal-content">
+            <h2>Add New Post</h2>
+            <form id="addPostForm" onsubmit="addPost(event)">
+                <input type="text" id="postTitle" placeholder="Title *" required>
+                <textarea id="postExcerpt" placeholder="Short Description *" rows="3" required></textarea>
+                <select id="postCategory" required>
+                    <option value="business">Business</option>
+                    <option value="education">Education</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="gyan">Gyan (Knowledge)</option>
+                    <option value="health">Health</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="politics">Politics</option>
+                    <option value="sports">Sports</option>
+                    <option value="technology">Technology</option>
+                    <option value="trending">Trending News</option>
+                </select>
+                <input type="text" id="postAuthor" placeholder="Author Name *" required>
+                <textarea id="postContent" placeholder="Full Article Content *" rows="8" required></textarea>
+                
+                <div class="image-section">
+                    <p><strong>Add Images (from img folder)</strong></p>
+                    <p style="font-size: 13px; color: #6b7280; margin-bottom: 10px;">Example: tech1.jpg, sports-cricket.jpg</p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="imageInput" placeholder="Enter image filename" style="flex: 1;">
+                        <button type="button" class="btn-secondary" onclick="addImage()">Add</button>
+                    </div>
+                    <div id="imagesList" class="images-list"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Publish Post</button>
+                    <button type="button" class="btn-secondary" onclick="closeAddPostModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Article Detail Modal -->
+    <div class="modal modal-large" id="articleModal">
+        <div class="modal-content article-detail">
+            <button class="back-btn" onclick="closeArticle()">← Back to Blog</button>
+            <div id="articleContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
